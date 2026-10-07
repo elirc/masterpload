@@ -4,7 +4,7 @@ Goal: by Sunday night you can run the CMS, trace a request from the admin UI to 
 
 ## 1. Install and run (Saturday morning)
 
-All commands run from the repo root. Node **>= 24.15.0** and pnpm **^10.27.0** required ([package.json](../../package.json)).
+All commands run from the repo root. Node **>= 24.15.0** (`engines` in [packages/payload/package.json](../../packages/payload/package.json); `.nvmrc` pins `v24.15.0` — the root package.json has no `engines` field) and pnpm **10.27.0** (root [package.json](../../package.json) `packageManager: pnpm@10.27.0`; CLAUDE.md says `^10.27.0`).
 
 | Command | What it does | Status |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ Dev auto-login is enabled by default with `dev@payloadcms.com` / `test` ([CLAUDE
 3. [packages/payload/src/collections/operations/create.ts](../../packages/payload/src/collections/operations/create.ts#L64-L120) — one operation end to end: transaction → hooks → access → files → db → version → email.
 4. [packages/payload/src/auth/executeAccess.ts](../../packages/payload/src/auth/executeAccess.ts#L13-L42) — the entire authorization kernel in 30 lines.
 5. [packages/payload/src/collections/operations/find.ts](../../packages/payload/src/collections/operations/find.ts#L118-L162) — how an access result becomes a `where` filter.
-6. [packages/next/src/routes/rest/index.ts](../../packages/next/src/routes/rest/index.ts#L8-L61) — the single Next.js catch-all that serves the whole REST API.
+6. [packages/next/src/routes/rest/index.ts](../../packages/next/src/routes/rest/index.ts#L8-L60) — the single Next.js catch-all that serves the whole REST API.
 7. [packages/payload/src/utilities/handleEndpoints.ts](../../packages/payload/src/utilities/handleEndpoints.ts#L63-L182) — the hand-rolled router behind it.
 8. [packages/payload/src/auth/strategies/jwt.ts](../../packages/payload/src/auth/strategies/jwt.ts#L77-L133) — how a cookie becomes `req.user`.
 9. [packages/payload/src/utilities/initTransaction.ts](../../packages/payload/src/utilities/initTransaction.ts#L9-L35) — request-scoped transactions.

@@ -31,7 +31,7 @@ Workspaces are `packages/*` and `test/*` ([pnpm-workspace.yaml](../../../pnpm-wo
 | --- | --- | --- | --- |
 | Core engine | [packages/payload/src](../../../packages/payload/src) | Config sanitization, CRUD operations, hooks, access, auth, versions, queues, uploads, errors | React, HTTP framing, SQL/Mongo specifics |
 | Admin UI | [packages/ui/src](../../../packages/ui/src) | React Server + Client Components, form state, fields, views | Business rules; it calls operations, never the DB |
-| Next binding | [packages/next/src](../../../packages/next/src) | Route handlers ([routes/rest/index.ts](../../../packages/next/src/routes/rest/index.ts#L8-L61)), admin page templates, `withPayload` config wrapper | Operation logic |
+| Next binding | [packages/next/src](../../../packages/next/src) | Route handlers ([routes/rest/index.ts](../../../packages/next/src/routes/rest/index.ts#L8-L60)), admin page templates, `withPayload` config wrapper | Operation logic |
 | DB adapters | [packages/db-*](../../../packages) + [packages/drizzle/src](../../../packages/drizzle/src) | Implement the `payload.db` contract: `create`, `find`, `beginTransaction`, `createVersion`, migrations | Access control, hooks |
 | GraphQL | [packages/graphql/src](../../../packages/graphql/src) | Schema generation from config, resolvers delegating to the same operations | Its own authorization |
 | Rich text | [packages/richtext-lexical/src](../../../packages/richtext-lexical/src) | Lexical editor, feature system, HTML/JSX converters | — |

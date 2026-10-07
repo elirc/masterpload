@@ -88,6 +88,6 @@ Mid: package exports as the boundary; barrels defeat tree-shaking and drag impor
 Senior: dev/prod divergence — these failures only appear in prod builds, hence `pnpm dev:prod` testing; lint rules make the boundary enforceable, not aspirational.
 
 ## Q14: "What Node version features would you actually use?" (conversation starter)
-Testing: currency without trivia. Anchor: repo requires Node ≥ 24.15 ([package.json](../../../package.json)); native fetch/undici used directly ([safeFetch.ts#L5](../../../packages/payload/src/uploads/safeFetch.ts#L5)).
+Testing: currency without trivia. Anchor: repo requires Node ≥ 24.15 (`engines` in [packages/payload/package.json](../../../packages/payload/package.json)); native fetch/undici used directly ([safeFetch.ts#L5](../../../packages/payload/src/uploads/safeFetch.ts#L5)).
 Mid: undici agents/dispatchers (the SSRF interceptor is built on them), AbortSignal timeouts, structuredClone.
 Senior: picks features by *problem* (dispatcher-level egress control impossible with old request libs) — not by novelty.

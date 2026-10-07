@@ -245,7 +245,7 @@ Tests: [test/form-state/int.spec.ts](../../../test/form-state/int.spec.ts) and e
 
 What juniors usually miss: there is no Formik/react-hook-form; field components subscribe to a context-held reducer, and "validation logic" lives in field config on the server.
 
-What seniors notice: `checkForStaleData`/`originalUpdatedAt` args ([buildFormState.ts#L93, L105](../../../packages/ui/src/utilities/buildFormState.ts#L93-L105)) — optimistic-concurrency signals for detecting that someone else saved meanwhile, paired with the locked-documents system.
+What seniors notice: `checkForStaleData`/`originalUpdatedAt` args ([buildFormState.ts#L93, L105](../../../packages/ui/src/utilities/buildFormState.ts#L93-L105)) — optimistic-concurrency signals for detecting that someone else saved meanwhile, paired with the locked-documents system. The check itself runs at [buildFormState.ts#L255-L262](../../../packages/ui/src/utilities/buildFormState.ts#L255-L262) (`handleStaleDataCheck`, only when both args and a doc/global id are present) and comes back as `staleDataState`.
 
 Interview angle: "Where should form validation live?" — client-only (fast, unsafe), duplicated (drifts), or server-authoritative with optimistic UI (this repo). Know the tradeoff each way.
 

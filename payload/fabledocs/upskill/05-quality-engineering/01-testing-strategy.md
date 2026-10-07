@@ -22,7 +22,7 @@
 
 ## Isolation, time, and randomness
 
-- **DB isolation**: in-memory MongoDB by default; Postgres via Docker (`pnpm docker:start`). Suites boot their own Payload instance ([int.spec.ts#L43-L47](../../../test/access-control/int.spec.ts#L43-L47)).
+- **DB isolation**: in-memory MongoDB by default; Postgres via Docker (`pnpm docker:start`). Suites boot their own Payload instance (`initPayloadInt(dirname)` in `beforeAll`, [int.spec.ts#L44-L46](../../../test/access-control/int.spec.ts#L44-L46)).
 - **Auth in tests**: `overrideAccess` defaults let fixtures set up state fast, while the behavior under test runs with `overrideAccess: false` — be deliberate about which mode each call uses; mixing them up produces tests that pass while the product is broken.
 - **Time**: lockout (`lockUntil`) and schedule tests depend on clocks — prefer injecting/awaiting real state transitions over sleeping (see Kata 4 in [review katas](../04-code-reading-gym/04-review-katas.md)).
 - **Randomness**: version IDs are uuid/db-generated; assert on relationships (`parent`, counts), not literal IDs.

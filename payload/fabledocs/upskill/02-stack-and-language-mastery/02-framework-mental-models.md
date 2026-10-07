@@ -8,7 +8,7 @@ React Server Components split one tree across two runtimes. **Server components*
 
 ### One catch-all route serves everything
 
-The whole REST API is a handler factory exported for every method ([packages/next/src/routes/rest/index.ts#L50-L61](../../../packages/next/src/routes/rest/index.ts#L50-L61)); the admin UI is a catch-all page under [packages/next/src/views](../../../packages/next/src/views). Users' apps contain only thin re-exports (see [app/(payload)](../../../app)). **Transferable idea**: ship a framework inside a framework by owning one route segment, not by forking the host.
+The whole REST API is a handler factory exported for every method ([packages/next/src/routes/rest/index.ts#L50-L60](../../../packages/next/src/routes/rest/index.ts#L50-L60)); the admin UI is a catch-all page under [packages/next/src/views](../../../packages/next/src/views). Users' apps contain only thin re-exports (see [app/(payload)](../../../app)). **Transferable idea**: ship a framework inside a framework by owning one route segment, not by forking the host.
 
 ### Server-computed form state
 

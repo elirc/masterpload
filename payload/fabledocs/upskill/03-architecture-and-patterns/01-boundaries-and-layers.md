@@ -17,7 +17,7 @@ Adapters    payload.db (drizzle/mongoose) · email · storage · kv
 ```
 
 Evidence that the layering is real:
-- Transport is thin: the REST catch-all is ~50 lines ([packages/next/src/routes/rest/index.ts#L8-L61](../../../packages/next/src/routes/rest/index.ts#L8-L61)); routing + `req` construction happen in [handleEndpoints.ts#L134-L182](../../../packages/payload/src/utilities/handleEndpoints.ts#L134-L182); every verb converges on the same operations.
+- Transport is thin: the REST catch-all is ~50 lines ([packages/next/src/routes/rest/index.ts#L8-L61](../../../packages/next/src/routes/rest/index.ts#L8-L60)); routing + `req` construction happen in [handleEndpoints.ts#L134-L182](../../../packages/payload/src/utilities/handleEndpoints.ts#L134-L182); every verb converges on the same operations.
 - Operations never import drizzle/mongoose — they call `payload.db.*` ([create.ts#L312-L317](../../../packages/payload/src/collections/operations/create.ts#L312-L317)), the **contract** defined at [database/types.ts](../../../packages/payload/src/database/types.ts).
 - Adapters never check `req.user`. Grep proof: `executeAccess` has no callers under [packages/drizzle](../../../packages/drizzle).
 

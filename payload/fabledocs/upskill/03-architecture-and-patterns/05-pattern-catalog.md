@@ -56,7 +56,7 @@ Drill: count methods on the contract; pick two an adapter could plausibly skip a
 
 Problem it solves: REST, GraphQL, and in-process callers drifting in behavior/security.
 General shape: transports parse & delegate; use-case logic lives once.
-Real example: REST catch-all [rest/index.ts#L8-L61](../../../packages/next/src/routes/rest/index.ts#L8-L61) and GraphQL resolvers ([packages/graphql/src](../../../packages/graphql/src)) both call [createOperation](../../../packages/payload/src/collections/operations/create.ts#L64) etc.
+Real example: REST catch-all [rest/index.ts#L8-L60](../../../packages/next/src/routes/rest/index.ts#L8-L60) and GraphQL resolvers ([packages/graphql/src](../../../packages/graphql/src)) both call [createOperation](../../../packages/payload/src/collections/operations/create.ts#L64) etc.
 Second example: Local API wrappers [collections/operations/local](../../../packages/payload/src/collections/operations/local).
 Why it works: authz/hooks/versioning literally cannot diverge per protocol.
 Failure modes: transport-specific needs (GraphQL joins disabled at [find.ts#L189](../../../packages/payload/src/collections/operations/find.ts#L189)) leak flags into operations; the flag soup grows.

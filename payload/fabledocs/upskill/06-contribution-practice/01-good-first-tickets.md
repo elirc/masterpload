@@ -31,7 +31,7 @@ Interview story: "added a pagination-leak regression test for row-level security
 ## Ticket 4: Improve the error message when `schemaPath` is missing
 Difficulty: Easy — 1-2h.
 Anchors: [buildFormState.ts#L157-L159](../../../packages/ui/src/utilities/buildFormState.ts#L157-L159) — include the nearest known paths or the collection slug in the thrown message.
-Rejection risk: message strings are matched at [buildFormState.ts#L74](../../../packages/ui/src/utilities/buildFormState.ts#L74-L78) — keep the matched prefix stable.
+Rejection risk: the handler matches error messages by exact equality at [buildFormState.ts#L74](../../../packages/ui/src/utilities/buildFormState.ts#L74-L78) (same check in `buildTableState.ts#L58`). *Status 2026-10-06, from reading only*: the string it matches, `'Could not find field schema for given path'`, is not thrown anywhere under `packages/`. L158 throws `` `Could not find "${schemaPath}" in the fieldSchemaMap` `` instead. So that branch looks unreachable today, and a missing path falls through to `formatErrors`. Decide whether your PR should also fix the matcher. A shared error class beats string matching.
 Interview story: "made a cryptic framework error self-diagnosing."
 
 ## Ticket 5: Unit tests for `generateCookie` SameSite/Secure coupling

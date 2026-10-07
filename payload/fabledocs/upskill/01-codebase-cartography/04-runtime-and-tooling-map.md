@@ -4,8 +4,8 @@
 
 | Concern | Tool | Where |
 | --- | --- | --- |
-| Package manager | pnpm ^10.27.0, workspaces `packages/*` + `test/*` | [package.json](../../../package.json), [pnpm-workspace.yaml](../../../pnpm-workspace.yaml) |
-| Node | >= 24.15.0 | [package.json](../../../package.json) `engines` |
+| Package manager | pnpm 10.27.0 (`packageManager` field). pnpm reads [pnpm-workspace.yaml](../../../pnpm-workspace.yaml): `packages/*`, `tools/*`, `test`, `templates/{blank,website,ecommerce}`. The `workspaces` array in package.json (`packages/*` + `test/*`) is not what pnpm uses | [package.json](../../../package.json), [pnpm-workspace.yaml](../../../pnpm-workspace.yaml) |
+| Node | >= 24.15.0 | `engines` in [packages/payload/package.json](../../../packages/payload/package.json) (the root has no `engines`); `.nvmrc` = `v24.15.0` |
 | Build orchestration | Turbo (`pnpm run build:core`, `build:all`, per-package `build:<name>`) | [turbo.json](../../../turbo.json), scripts in root package.json |
 | Compiler | TypeScript (strict) with SWC; base config + path mappings | [tsconfig.base.json](../../../tsconfig.base.json) |
 | Lint/format | ESLint flat config + custom plugin, Prettier | [eslint.config.js](../../../eslint.config.js), [packages/eslint-plugin](../../../packages/eslint-plugin) |

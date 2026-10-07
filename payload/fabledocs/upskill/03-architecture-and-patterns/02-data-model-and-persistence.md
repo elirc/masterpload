@@ -29,7 +29,7 @@ Consequence: a "simple" field type choice is a *schema design decision*. An `arr
 
 ## Migrations
 
-Adapters ship `migrate`, `migrate:down/refresh/reset/status`, `migrate:fresh` ([drizzle/src/migrate*.ts](../../../packages/drizzle/src)). Dev flow on SQL uses push-style sync for test configs; production flow is generated migration files committed to the repo (`payload migrate:create` in user projects — **inferred** from CLI in [packages/payload/src/bin](../../../packages/payload/src/bin)).
+Adapters ship `migrate`, `migrate:down/refresh/reset/status`, `migrate:fresh` ([drizzle/src/migrate*.ts](../../../packages/drizzle/src)). Dev flow on SQL uses push-style sync for test configs; production flow is generated migration files committed to the repo (`payload migrate:create` in user projects — **inferred**: the CLI entry is [packages/payload/bin.js](../../../packages/payload/bin.js), which loads `dist/bin/index.js`; the `src/bin` source is not in this snapshot. Core migration helpers live in [packages/payload/src/database/migrations](../../../packages/payload/src/database/migrations)).
 
 ### How to safely change schema here
 

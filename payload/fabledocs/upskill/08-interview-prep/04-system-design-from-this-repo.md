@@ -17,7 +17,7 @@ Alternative: DB-defined content types (Contentful-style, editable at runtime) �
 ## Step 3: API sketch
 
 Say: "Three surfaces — REST for consumers, optional GraphQL, and an in-process API for server code — all delegating to one operation layer so authorization can't diverge."
-Repo reality: catch-all REST route ([rest/index.ts#L8-L61](../../../packages/next/src/routes/rest/index.ts#L8-L61)) → [handleEndpoints](../../../packages/payload/src/utilities/handleEndpoints.ts#L63) → operations ([create.ts#L64](../../../packages/payload/src/collections/operations/create.ts#L64)); Local API defaults to trusted mode (the foot-gun to mention!).
+Repo reality: catch-all REST route ([rest/index.ts#L8-L60](../../../packages/next/src/routes/rest/index.ts#L8-L60)) → [handleEndpoints](../../../packages/payload/src/utilities/handleEndpoints.ts#L63) → operations ([create.ts#L64](../../../packages/payload/src/collections/operations/create.ts#L64)); Local API defaults to trusted mode (the foot-gun to mention!).
 Junior: routes per resource. Mid: the shared operation layer. Senior: names the trusted-caller bypass as a *designed risk* and where to audit it.
 
 ## Step 4: Data model

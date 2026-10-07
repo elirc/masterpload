@@ -13,7 +13,7 @@ Thirty files. Read in order; each entry says why it matters, what to look for, a
 | 5 | [packages/payload/src/auth/executeAccess.ts](../../../packages/payload/src/auth/executeAccess.ts#L13-L42) | Entire authz kernel. Note the default at L34-36: *no access function → any logged-in user passes*. | — |
 | 6 | [packages/payload/src/collections/operations/find.ts](../../../packages/payload/src/collections/operations/find.ts#L118-L221) | Access result AND-ed into the query (L154); default limit 10 (L149); drafts branch. | Lock-status block |
 | 7 | [packages/payload/src/database/combineQueries.ts](../../../packages/payload/src/database/combineQueries.ts#L8-L22) | 15 lines that make row-level security possible. | — |
-| 8 | [packages/next/src/routes/rest/index.ts](../../../packages/next/src/routes/rest/index.ts#L8-L61) | One catch-all handler = whole REST API. | OG-image endpoint |
+| 8 | [packages/next/src/routes/rest/index.ts](../../../packages/next/src/routes/rest/index.ts#L8-L60) | One catch-all handler = whole REST API. | OG-image endpoint |
 | 9 | [packages/payload/src/utilities/handleEndpoints.ts](../../../packages/payload/src/utilities/handleEndpoints.ts#L63-L182) | Hand-rolled router: URL segments → collection/global → endpoint handler. Note the `X-Payload-HTTP-Method-Override` POST-as-GET trick (L85-132). | — |
 | 10 | [packages/payload/src/auth/operations/login.ts](../../../packages/payload/src/auth/operations/login.ts#L71-L250) | Sanitization, lockout, attempt counting, then JWT. | Username/email matrix L169-197 on first pass |
 | 11 | [packages/payload/src/auth/strategies/jwt.ts](../../../packages/payload/src/auth/strategies/jwt.ts#L77-L133) | Token → `req.user`; sessions check; dev auto-login fallback. | — |

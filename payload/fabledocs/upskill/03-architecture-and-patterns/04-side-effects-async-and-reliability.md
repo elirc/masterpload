@@ -4,7 +4,7 @@
 
 | Side effect | Trigger | File | Runs inside tx? |
 | --- | --- | --- | --- |
-| Verification/reset emails | auth create / forgot-password | [create.ts#L352-L362](../../../packages/payload/src/collections/operations/create.ts#L352-L362), [auth/operations/forgotPassword.ts](../../../packages/payload/src/auth/operations/forgotPassword.ts) | **Yes** — sent before commit |
+| Verification/reset emails | auth create / forgot-password | [create.ts#L352-L362](../../../packages/payload/src/collections/operations/create.ts#L352-L362), [auth/operations/forgotPassword.ts](../../../packages/payload/src/auth/operations/forgotPassword.ts) (`email.sendEmail` at L186, `commitTransaction` at L217) | **Yes**: sent before commit (re-checked 2026-10-06) |
 | Local file writes | upload create/update | [create.ts#L278-L280](../../../packages/payload/src/collections/operations/create.ts#L278-L280), cleanup [unlinkTempFiles.ts](../../../packages/payload/src/uploads/unlinkTempFiles.ts) | Disk isn't transactional — orphan risk on rollback |
 | Cloud storage writes | storage-* adapters via hooks | [packages/plugin-cloud-storage](../../../packages/plugin-cloud-storage) | Same class of risk |
 | External URL fetch | paste-URL upload | [getExternalFile.ts](../../../packages/payload/src/uploads/getExternalFile.ts) via [safeFetch.ts](../../../packages/payload/src/uploads/safeFetch.ts) | Network call in request path |

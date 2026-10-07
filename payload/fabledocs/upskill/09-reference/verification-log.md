@@ -2,6 +2,12 @@
 
 Authored: 2026-07-11, single docs-only pass. Repo state: working tree of `payload-monorepo` v4.0.0-beta.0 ([package.json](../../../package.json)); git history not available in this clone (no commits found via `git log`). **No build, dev-server, or test commands were executed.** All line anchors were confirmed by reading the files immediately before writing.
 
+> **Status 2026-10-06 (static re-verification, no runs).** The repo now has one commit, `e7dece0` "Back up Desktop workspace snapshot", so the "no commits" note below is historical. Version is still `4.0.0-beta.0`. Every relative link was checked for existence, and every `#L` anchor into `.ts`/`.tsx` (~180 distinct) was re-read against that commit. Results:
+> - **All three teaching seams are still accurate.** (1) `` url += `&fallbackLocale=${data.depth}` `` is at [handleEndpoints.ts#L105-L106](../../../packages/payload/src/utilities/handleEndpoints.ts#L105-L106). (2) `sendVerificationEmail` is awaited at [create.ts#L352-L362](../../../packages/payload/src/collections/operations/create.ts#L352-L362), before `commitTransaction` at [L454-L455](../../../packages/payload/src/collections/operations/create.ts#L454-L455). (3) `access?.run ?? (() => true)` is at [run.ts#L24](../../../packages/payload/src/queues/endpoints/run.ts#L24) and [handleSchedules.ts#L24](../../../packages/payload/src/queues/endpoints/handleSchedules.ts#L24). The guard is still in [defaults.ts#L57-L61, L135-L143](../../../packages/payload/src/config/defaults.ts#L57-L61).
+> - **Drift fixed.** `packages/next/src/routes/rest/index.ts` has 60 lines, so the `#L8-L61`/`#L50-L61` anchors became `L60`. `test/access-control/int.spec.ts#L43-L47` (blank lines) became `L44-L46`. `packages/payload/src/bin` does not exist in this snapshot, so links now point at `packages/payload/bin.js` and `src/database/migrations`. The Node `engines` field is in `packages/payload/package.json` and `.nvmrc`, not the root package.json. The root `package.json` declares `packageManager: pnpm@10.27.0`.
+> - **New findings.** First, the root `test` script calls `pnpm test:components`, but no such root script exists (see [command-cheatsheet](command-cheatsheet.md)). Second, the username-login error messages may differ: login.ts L63 passes `loggingInWithUsername` to `AuthenticationError`, but L242 does not. This is labeled *investigate* in the [risk register](risk-register.md).
+> - The `packages/ui/src/utilities/buildFormState.ts` stale-data check itself runs at L255-L262. That is outside the L60-L219 range read originally.
+
 ## Files read in full or in cited ranges (line anchors verified)
 
 | File | Ranges verified |
@@ -25,7 +31,7 @@ Authored: 2026-07-11, single docs-only pass. Repo state: working tree of `payloa
 | packages/payload/src/config/defaults.ts | greps confirming L57-L61, L135-L143 jobs access defaults |
 | packages/drizzle/src/transactions/beginTransaction.ts | whole file (L1-L71) |
 | packages/ui/src/utilities/buildFormState.ts | L60-L219 |
-| packages/next/src/routes/rest/index.ts | whole file (L1-L61) |
+| packages/next/src/routes/rest/index.ts | whole file (L1-L60) |
 | test/access-control/int.spec.ts | L1-L50 |
 | CLAUDE.md, package.json (root) | read for commands/conventions |
 | packages/ui/src/forms/Form/index.tsx | grepped landmarks only (L248, L372-377, L893) — surrounding behavior **not** fully read |
@@ -41,7 +47,7 @@ Read-only only: `ls`, `git log --oneline` (returned nothing — no commits), `gr
 
 ## Key uncertainties (carried into the docs as labels)
 
-1. **R1 runtime impact** ([handleEndpoints.ts#L102-L107](../../../packages/payload/src/utilities/handleEndpoints.ts#L96-L108)) — code reads wrong; behavior not executed.
+1. **R1 runtime impact** ([handleEndpoints.ts#L102-L107](../../../packages/payload/src/utilities/handleEndpoints.ts#L102-L107)) — code reads wrong; behavior not executed.
 2. **Job claiming semantics** — [runJobs/index.ts](../../../packages/payload/src/queues/operations/runJobs/index.ts) not read in full; concurrency behavior unknown (flagged *investigate* everywhere it appears).
 3. **CSRF enforcement point** — config option seen in types; the checking code not located/read (flagged in [03-validation-auth](../03-architecture-and-patterns/03-validation-auth-and-permissions.md)).
 4. **External-fetch timeout/size limits** — [getExternalFile.ts](../../../packages/payload/src/uploads/getExternalFile.ts) not read.

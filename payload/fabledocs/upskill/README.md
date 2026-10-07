@@ -30,7 +30,7 @@ Payload is an open-source, TypeScript-first headless CMS and application framewo
 
 ## Conventions
 
-- **File anchors**: `[file.ts](../../packages/payload/src/file.ts#L10-L20)` or `path:lines`. Line numbers were confirmed against the working tree on 2026-07-11; if the repo has moved, search for the quoted identifier.
+- **File anchors**: `[file.ts](../../packages/payload/src/file.ts#L10-L20)` or `path:lines`. Line numbers were confirmed against the working tree on 2026-07-11; if the repo has moved, search for the quoted identifier. *Status 2026-10-06*: all ~180 distinct `.ts`/`.tsx` anchors were re-read against the snapshot commit. They still land on the cited code. Fixes: the REST catch-all range is now `L8-L60` (the file has 60 lines), one test anchor moved, and a phantom `packages/payload/src/bin` link was removed. See [09-reference/verification-log.md](09-reference/verification-log.md).
 - **Fake code**: every snippet not from this repo starts with `// Illustrative fake code: not from this repo`. Everything else is real.
 - **Verification labels**: commands are marked **verified** (actually run) or **inferred** (read from manifests/docs but not executed). This suite was authored docs-only — most run commands are *inferred* from [package.json](../../package.json) and [CLAUDE.md](../../CLAUDE.md). See [09-reference/verification-log.md](09-reference/verification-log.md).
 - **Suspicions vs facts**: anything not proven by reading or running is labeled *investigate* or *possible risk*, never asserted as a bug.
@@ -56,5 +56,5 @@ Interviews for mid-level roles test exactly the second and third questions. When
 | [05-quality-engineering](05-quality-engineering/README.md) | Testing, debugging, performance, security, observability |
 | [06-contribution-practice](06-contribution-practice/README.md) | 18 junior tickets, 12 mid tickets, 6 senior projects, katas |
 | [07-career-and-collaboration](07-career-and-collaboration/README.md) | Review mindset, PRs/RFCs, maintainer communication |
-| [08-interview-prep](08-interview-prep/README.md) | 50+ question cards, system design walkthrough, STAR stories, cram plan |
+| [08-interview-prep](08-interview-prep/README.md) | 40 question cards (14 JS/TS/Node, 12 frontend, 14 API/data), system design walkthrough, 4 debugging + 3 review sims, 9 STAR stories, cram plan |
 | [09-reference](09-reference/command-cheatsheet.md) | Commands, risk register, rubrics, verification log |

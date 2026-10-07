@@ -1,6 +1,6 @@
 # Command Cheatsheet
 
-All commands run from the repo root. **Every command below is _inferred_** — read from [package.json](../../../package.json) and [CLAUDE.md](../../../CLAUDE.md); none were executed while authoring this suite (docs-only pass; see [verification-log.md](verification-log.md)). Node ≥ 24.15.0, pnpm ^10.27.0.
+All commands run from the repo root. **Every command below is _inferred_** — read from [package.json](../../../package.json) and [CLAUDE.md](../../../CLAUDE.md); none were executed while authoring this suite (docs-only pass; see [verification-log.md](verification-log.md)). Node ≥ 24.15.0 (`.nvmrc`; `engines` in packages/payload), pnpm 10.27.0 (`packageManager`).
 
 ## Setup & build
 
@@ -28,11 +28,11 @@ All commands run from the repo root. **Every command below is _inferred_** — r
 
 | Command | Purpose |
 | --- | --- |
-| `pnpm run test` | Everything (int + components + e2e) — long |
+| `pnpm run test` | Everything (int + components + e2e) — long. Status 2026-10-06: the root `test` script calls `pnpm test:components`, but no `test:components` script is defined in root package.json, so expect that step to fail |
 | `pnpm run test:int <suite>` | One integration suite on MongoDB (the daily driver) |
 | `pnpm run test:int:postgres <suite>` / `:sqlite` | DB matrix |
 | `pnpm run test:e2e [:headed\|:debug]` | Playwright |
-| `pnpm run test:unit` / `test:components` / `test:types` | Unit / component / tstyche type tests |
+| `pnpm run test:unit` / `test:types` | Unit / tstyche type tests (`test:components` is listed in CLAUDE.md but is not a root script) |
 
 ## Quality & misc
 
@@ -45,7 +45,7 @@ All commands run from the repo root. **Every command below is _inferred_** — r
 
 ## Migrations (user projects; adapter-implemented)
 
-`payload migrate` · `migrate:create` · `migrate:status` · `migrate:down` · `migrate:refresh` · `migrate:fresh` — implementations in [packages/drizzle/src](../../../packages/drizzle/src) (`migrate*.ts`) and the payload CLI ([packages/payload/src/bin](../../../packages/payload/src/bin)). **inferred**
+`payload migrate` · `migrate:create` · `migrate:status` · `migrate:down` · `migrate:refresh` · `migrate:fresh` — implementations in [packages/drizzle/src](../../../packages/drizzle/src) (`migrate*.ts`) and core helpers in [packages/payload/src/database/migrations](../../../packages/payload/src/database/migrations). The CLI entry is [packages/payload/bin.js](../../../packages/payload/bin.js), which loads `dist/bin/index.js`; its `src/bin` source is not in this snapshot. **inferred**
 
 ## Environment quick-reference
 
